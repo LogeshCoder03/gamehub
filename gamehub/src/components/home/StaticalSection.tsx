@@ -1,6 +1,6 @@
 import type { AxiosError } from "axios";
 import ErroSection from "../ErrorFallback";
-import type { MetadataType } from "@/types/gameTypes";
+import type { GameMetadata } from "@/types/gameTypes";
 import { Gamepad2, House, Trees, Wifi } from "lucide-react";
 import CountUp from "./CountUp";
 import {
@@ -14,7 +14,7 @@ import { Skeleton } from "../ui/skeleton";
 
 type Props = {
   isLoading: boolean;
-  data: MetadataType;
+  data: GameMetadata;
   error: AxiosError | Error;
   refetch: () => void;
 };
@@ -23,7 +23,7 @@ const stats: {
   title: string;
   description?: string;
   icon: typeof Wifi;
-  id: keyof MetadataType;
+  id: keyof GameMetadata;
   count: number;
 }[] = [
   {
@@ -60,8 +60,8 @@ const StaticalSection = ({ isLoading, data, error, refetch }: Props) => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
         {isLoading?
           Array.from({ length: 4 }).map((_, idx) => (
-            <Skeleton key={idx} className="h-40" />
-          )):stats.map((stat) => (
+            <Skeleton key={idx} className="h-40 max-w-md" />
+          )):stats?.map((stat) => (
           <Card className="gap-2 py-6" key={stat.id}>
             <CardHeader className="gap-2">
               <stat.icon />

@@ -200,61 +200,66 @@ const docs = {
     },
   ],
 };
-const CodeSection=({title,description,code}:{title:string,description:string,code:string})=>{
-    const lines = useHighlightedCode(code.trim(), "ts");
-      const [wrap, setWrap] = useState(false);
-    return(
-          <div className="flex flex-col gap-8">
-            <div className="">
-                <h1 className="font-semibold text-2xl pb-4">{title}</h1>
-                <p className="text-sm font-normal leading-relaxed tracking-wide text-muted-foreground">{description}</p>
-            </div>
-            <div className="w-full max-w-md">
-              <CodeBlock>
-                <CodeBlockHeader>
-                  <CodeBlockTitle>
-                    <FileCodeIcon />
-                    app/api/chat/route.ts
-                  </CodeBlockTitle>
-                  <CodeBlockActions>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label="Wrap lines"
-                      aria-pressed={wrap}
-                      className="aria-pressed:text-foreground"
-                      onClick={() => setWrap(!wrap)}
-                    >
-                      <WrapTextIcon />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label="Download"
-                      onClick={() => download(code, "route.ts")}
-                    >
-                      <DownloadIcon />
-                    </Button>
-                    <CodeBlockCopyButton value={code} />
-                  </CodeBlockActions>
-                </CodeBlockHeader>
-                <CodeBlockContent>
-                  {lines.map((line, index) => (
-                    <CodeBlockLine
-                      key={index}
-                      variant={
-                        "default"
-                      }
-                    >
-                      {line}
-                    </CodeBlockLine>
-                  ))}
-                </CodeBlockContent>
-              </CodeBlock>
-            </div>
-          </div>
-    )
-}
+const CodeSection = ({
+  title,
+  description,
+  code,
+}: {
+  title: string;
+  description: string;
+  code: string;
+}) => {
+  const lines = useHighlightedCode(code.trim(), "ts");
+  const [wrap, setWrap] = useState(false);
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="">
+        <h1 className="font-semibold text-2xl pb-4">{title}</h1>
+        <p className="text-sm font-normal leading-relaxed tracking-wide text-muted-foreground">
+          {description}
+        </p>
+      </div>
+      <div className="w-full max-w-md">
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>
+              <FileCodeIcon />
+              app/api/chat/route.ts
+            </CodeBlockTitle>
+            <CodeBlockActions>
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Wrap lines"
+                aria-pressed={wrap}
+                className="aria-pressed:text-foreground"
+                onClick={() => setWrap(!wrap)}
+              >
+                <WrapTextIcon />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Download"
+                onClick={() => download(code, "route.ts")}
+              >
+                <DownloadIcon />
+              </Button>
+              <CodeBlockCopyButton value={code} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {lines.map((line, index) => (
+              <CodeBlockLine key={index} variant={"default"}>
+                {line}
+              </CodeBlockLine>
+            ))}
+          </CodeBlockContent>
+        </CodeBlock>
+      </div>
+    </div>
+  );
+};
 
 const Docs = () => {
   const pages = ["overview", "quick-start", "api-format"];
@@ -264,7 +269,14 @@ const Docs = () => {
   return (
     <div className="space-y-8 py-10">
       {data.map((value: DocProps) => {
-        return <CodeSection key={value.id} title={value.title} description={value.description} code={value.code}/>
+        return (
+          <CodeSection
+            key={value.id}
+            title={value.title}
+            description={value.description}
+            code={value.code}
+          />
+        );
       })}
     </div>
   );
@@ -280,11 +292,3 @@ function download(value: string, filename: string) {
   link.click();
   URL.revokeObjectURL(url);
 }
-
-// export function CodeBlockDemo() {
-//   const [wrap, setWrap] = React.useState(false)
-//   const lines = useHighlightedCode(code, "ts")
-
-//   return (
-//   )
-// }

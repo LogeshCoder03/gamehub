@@ -4,6 +4,7 @@ import type { SidebarLinks } from "@/types/commanTypes";
 import { Outlet } from "react-router";
 import { FileJson, LayoutDashboard, Rocket, Search } from "lucide-react";
 import { motion } from "motion/react";
+import Navbar from "@/components/Navbar";
 
 const DocsLayout = () => {
   const items: SidebarLinks[] = [
@@ -31,17 +32,18 @@ const DocsLayout = () => {
   return (
     <SidebarProvider>
       <AppSidebar items={items} />
-      <main className="w-full px-8">
-        <SidebarTrigger />
-        <motion.div
-          className=""
+      <main className="w-full">
+        <Navbar />
+        <motion.main
+          className="px-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.4 }}
         >
+          <SidebarTrigger />
           <Outlet />
-        </motion.div>
+        </motion.main>
       </main>
     </SidebarProvider>
   );

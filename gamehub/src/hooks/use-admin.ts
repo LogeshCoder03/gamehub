@@ -51,7 +51,7 @@ const useAdmin=({page}:HookProps)=>{
     const queryClient=useQueryClient()
     const [id,setId]=useState<number|null>(null)
     const [operation,setOperation]=useState<"delete"|"update"|"create"|"upload"|null>(null)
-    const [updatedData,setUpdatedData]=useState<null>()
+    const [updatedData,setUpdatedData]=useState<null|any>()
     const handleSetId=useCallback((newId:number|null)=>setId(newId),[id])
     const handleSetOperation=useCallback((newOperation:"delete"|"update"|"create"|"upload"|null)=>setOperation(newOperation),[operation])
     const handleSetUpdatedData=useCallback((payload:any)=>setUpdatedData(payload),[updatedData])
@@ -125,31 +125,46 @@ const useAdmin=({page}:HookProps)=>{
         refetchOnMount:false,
         refetchOnWindowFocus:false
     })
-    const {mutate:handleDelete,isPending:deleteLoading}=useMutation({
+
+    const {mutate:deleteMutate,isPending:deleteLoading}=useMutation({
         mutationKey:[`delete-${page}`],
         mutationFn:deleteData,
         onSuccess,
         onError
     })
-    const {mutate:handleUpdate,isPending:updateLoading}=useMutation({
+
+    const {mutate:updateMutate,isPending:updateLoading}=useMutation({
         mutationKey:[`update-${page}`],
         mutationFn:updateData,
         onSuccess,
         onError,
     })
     
-    const {mutate:handleCreate,isPending:createLoading}=useMutation({
+    const {mutate:createMutate,isPending:createLoading}=useMutation({
         mutationKey:[`create-${page}`],
         mutationFn:createData,
         onSuccess,
         onError
     })
-    const {mutate:handleUpdateLogo,isPending:logoLoading}=useMutation({
+    const {mutate:uploadMutate,isPending:logoLoading}=useMutation({
         mutationKey:['update-logo'],
         mutationFn:updateLogo,
         onError,
         onSuccess
     })
+
+    const handleCreate=async(payload:any)=>{
+        createMutate(payload)
+    }
+    const handleUpdate=async(payload:any)=>{
+        updateMutate(payload)
+    }
+    const handleDelete=async()=>{
+        deleteMutate()
+    }
+    const handleUpload=async(file:File)=>{
+        uploadMutate(file)
+    }
     
     return {
         id,
@@ -166,7 +181,7 @@ const useAdmin=({page}:HookProps)=>{
         logoLoading,
         onCreate:handleCreate,
         onUpdate:handleUpdate,
-        onUpdateLogo:handleUpdateLogo,
+        onUpdateLogo:handleUpload,
         onDelete:handleDelete,
         onSetId:handleSetId,
         onOperationChange:handleSetOperation,

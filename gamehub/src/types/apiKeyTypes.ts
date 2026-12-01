@@ -16,6 +16,7 @@ export interface UsageType{
     date:Date
     total:number
 }
+
 export interface ApiKeyUsage{
     api_key_name:string
     total:number

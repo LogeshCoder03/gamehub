@@ -1,22 +1,18 @@
 import { useParams } from "react-router"
 import AdminPresenter from "@/components/admin/AdminPresenter"
-import { useAdmin } from "@/hooks/use-admin"
-import { AdminContext } from "./useAdminContext"
-
+import AdminContextProvider from "./AdminContext"
 
 const AdminPage = () => {
     const pages=["games","api-keys","users","key-usages"]
-    const {page}=useParams()
-    const adminContext=useAdmin({page})
+    const {page}=useParams<{page:"games"|"api-keys"|"users"|"key-usages"}>()
     if (!pages.includes(page!)) return
-    
     return (
-        <AdminContext.Provider value={adminContext} >
+        <AdminContextProvider page={page!} >
             <AdminPresenter 
             filter="id"
             page={page!}
             />
-        </AdminContext.Provider>
+        </AdminContextProvider>
     )
 }
 

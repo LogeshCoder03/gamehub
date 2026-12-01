@@ -24,7 +24,7 @@ const ApiKeys = () => {
                 })
             }
         }
-    const fetchData=async()=>{
+    const fetchData=async():Promise<ApiKeyType[]>=>{
         const response=await axios.get(`${API_BASE_KEY}/apikey`,{
             withCredentials:true
         })
@@ -41,12 +41,14 @@ const ApiKeys = () => {
         const response=await axios.delete(`${API_BASE_KEY}/apikey/${id}`,{withCredentials:true})
         return response
     }
-    const {data:apiKeys,isLoading,isError,error,refetch}=useQuery<ApiKeyType[]>({
+    const {data:apiKeys,isLoading,isError,error,refetch}=useQuery({
         queryKey:['api-key'],
         queryFn:fetchData,
         refetchOnMount:false,
         refetchOnWindowFocus:false
     })
+    console.log(apiKeys);
+    
     const {mutate,data}=useMutation({
         mutationKey:['create-apikey'],
         mutationFn:createApiKey,

@@ -1,5 +1,6 @@
 import AppSidebar from '@/components/AppSidebar'
 import Loader from '@/components/Loader'
+import Navbar from '@/components/Navbar'
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { useAuth } from '@/hooks/use-auth'
 import type { SidebarLinks } from '@/types/commanTypes'
@@ -19,16 +20,20 @@ const PrivateRoute = () => {
             icon:KeySquare
         }
     ]
-    const {isSuccess,isLoading}=useAuth()
+    const {isSuccess,isLoading,isError}=useAuth()
     
     if (isLoading) return <Loader/>
-    if (isSuccess)
+    if (isError) return null
+    if (!isSuccess)return null
     return(
         <SidebarProvider>
             <AppSidebar items={items}/>
-            <main className='w-full overflow-x-hidden scrollbar-thumb-accent'>
+            <main className='w-full overflow-x-hidden scrollbar-thumb-accent bg-background'>
+                <Navbar/>
+                <div className="">
                 <SidebarTrigger/>
                 <Outlet />
+                </div>
             </main>
         </SidebarProvider>
     )

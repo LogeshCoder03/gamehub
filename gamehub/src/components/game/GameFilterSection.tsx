@@ -3,7 +3,6 @@ import {
   Download,
   Star,
   Building2,
-  CalendarDays,
   Shapes,
   RotateCcw,
   SlidersHorizontal,
@@ -71,32 +70,6 @@ const ratingsOptions = [
   },
 ];
 
-const launchDateOptions = [
-  {
-    label: "Any",
-    value: "all",
-  },
-  {
-    label: "Last 30 days",
-    value: "30days",
-  },
-  {
-    label: "Last 3 months",
-    value: "90days",
-  },
-  {
-    label: "This year",
-    value: "year",
-  },
-  {
-    label: "2025",
-    value: "2025",
-  },
-  {
-    label: "2024",
-    value: "2024",
-  },
-];
 
 const popularities=[
     {
@@ -238,28 +211,6 @@ function GameFilterSection({ onFiltersChange, resetFilter, filters }: Props) {
                 {popularities.map((popularity,idx) => (
                   <SelectItem key={idx} value={popularity.value}>
                     {popularity.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </FilterField>
-
-        <FilterField label="Launch Date" icon={CalendarDays}>
-          <Select
-            value={filters.launchDate}
-            onValueChange={(value) => onFiltersChange("launchDate", value!)}
-          >
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select a Launch Date" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectLabel>Launched At</SelectLabel>
-
-                {launchDateOptions.map((date, idx) => (
-                  <SelectItem key={idx} value={date.value}>
-                    {date.label}
                   </SelectItem>
                 ))}
               </SelectGroup>

@@ -29,12 +29,12 @@ export interface GameDetails{
     downloads:number
     category:string
     is_conduct_tournament:boolean,
-    available_on:AvailbleOn[]
+    available_on:string[]
     popularity:Popularity
     ratings: number
 }
 
-export interface MetadataType{
+export interface GameMetadata{
     total_games:number
     indoor_games:number
     outdoor_games:number
@@ -49,11 +49,4 @@ export interface BaseGameType{
     description:string
     development_details:GameDevelopmentDetails
     details:GameDetails
-}
-
-export interface GameDataType{
-    total_pages:number|null
-    total_data:number|null
-    page:number
-    data:BaseGameType[]
 }

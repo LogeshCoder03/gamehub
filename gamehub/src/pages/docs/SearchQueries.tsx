@@ -38,13 +38,13 @@ const rows:KeyWordProps[]=[
 
 const SearchQueries = () => {
     return (
-        <div className="space-y-8">
+        <div className="space-y-8 py-10">
             <div className="">
-                <h1 className="font-semibold text-2xl pb-4">Keywords / Query Parameters</h1>
+                <h1 className="font-semibold text-2xl pb-2">Keywords / Query Parameters</h1>
                 <p className="text-sm font-normal leading-relaxed tracking-wide text-muted-foreground">"These query parameters allow you to filter, search, and paginate game data efficiently.</p>
             </div>
-            <div className="w-full flex items-center justify-center">
-                <div className="overflow-hidden rounded-md font-semibold border w-full max-w-3xl">
+            <div className="w-full flex items-center">
+                <div className="overflow-hidden rounded-md border w-full max-w-3xl">
                     <Table>
                         <TableHeader>
                             <TableRow>

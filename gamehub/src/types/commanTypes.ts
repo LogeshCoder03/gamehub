@@ -30,3 +30,10 @@ export interface SidebarLinks{
     url:string,
     icon:React.ElementType
 }
+
+export interface PaginationType<T>{
+    data:T[],
+    page:number
+    total_data:number
+    total_pages:number
+}

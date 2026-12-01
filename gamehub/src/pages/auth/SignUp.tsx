@@ -1,18 +1,10 @@
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import {motion} from 'motion/react'
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-  FieldSeparator,
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -99,7 +91,11 @@ const SignUp = () => {
     toast.add({ title: data.message });
   }
   return (
-    <div className="my-5 flex items-center justify-center">
+    <motion.div 
+    initial={{y:40,opacity:0}}
+    animate={{y:0,opacity:1}}
+    transition={{duration:0.4}}
+    className="my-5 flex items-center justify-center">
       <div className="flex items-center justify-center flex-col w-1/2 gap-4">
         <div className="flex items-center flex-col gap-2 mb-4">
           <span className="p-2 flex w-fit rounded-md bg-accent">
@@ -148,13 +144,6 @@ const SignUp = () => {
               </FieldGroup>
             </FieldSet>
           </FieldGroup>
-
-          <Link
-            to="/forgot-password"
-            className="flex justify-end font-normal text-purple-600 hover:text-purple-400 duration-200 text-sm"
-          >
-            Forgot Password
-          </Link>
           <Button
             type="submit"
             className="w-full"
@@ -180,7 +169,7 @@ const SignUp = () => {
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

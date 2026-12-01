@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import type { ApiKeyType } from "@/types/apiKeyTypes";
 import { Clipboard } from "lucide-react";
-import { Activity } from "react";
 import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,7 +11,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "../ui/dialog";
 import ApiKeyTable from "./ApiKeyTable";
 import { toast } from "../ui/toast";

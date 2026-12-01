@@ -1,15 +1,16 @@
 import React from "react";
 import ErroSection from "@/components/ErrorFallback";
 import type { AxiosError } from "axios";
-import type { GameDataType } from "@/types/gameTypes";
 import GameCard, { GameSkeleton } from "../game/GameCard";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
+import type { PaginationType } from "@/types/commanTypes";
+import type { BaseGameType } from "@/types/gameTypes";
 
 type Props = {
   isError: boolean;
   isLoading: boolean;
-  gameData: GameDataType;
+  gameData: PaginationType<BaseGameType>;
   error: AxiosError|Error;
   onNavigate: (id: number) => void;
   refetch: () => void;
@@ -37,7 +38,7 @@ const GameSection: React.FC<Props> = ({
               <GameSkeleton key={idx} />
             ))
         ) : (
-          gameData.data?.map((game) => (
+          gameData?.data?.map((game) => (
             <GameCard
               key={game.id}
               game={game}

@@ -1,15 +1,8 @@
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import {motion} from 'motion/react'
+
 import {
   Field,
-  FieldDescription,
-  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSet,
@@ -55,7 +48,11 @@ const Login = () => {
     mutate({ email, password });
   };
   return (
-    <div className="flex items-center justify-center my-5">
+    <motion.div 
+        initial={{y:40,opacity:0}}
+    animate={{y:0,opacity:1}}
+    transition={{duration:0.4}}
+    className="flex items-center justify-center my-5">
       <div className="flex items-center justify-center flex-col w-1/2 gap-4">
         <div className="flex items-center flex-col gap-2 mb-6">
           <span className="p-2 flex w-fit rounded-md bg-accent">
@@ -126,7 +123,7 @@ const Login = () => {
           </p>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

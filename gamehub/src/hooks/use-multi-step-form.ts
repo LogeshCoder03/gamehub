@@ -2,6 +2,7 @@ import type { Step } from '@/types/stepTypes'
 import {baseGameSchema,developmentDetailsSchema,gameDetailsSchema,type StepFormData} from '@/validations/gameValidations'
 import { Gamepad, Layers, Notebook } from 'lucide-react'
 import { useState } from 'react'
+import type { ZodObject } from 'zod'
 
 const stepSchemas=[
     baseGameSchema,
@@ -33,7 +34,7 @@ const useMultiStepForm=()=>{
     const isFirstStep=currentStep===0
     const isLastStep=currentStep===steps.length-1
 
-    const getCurrentStepSchema=()=>stepSchemas[currentStep]
+    const getCurrentStepSchema=():ZodObject=>stepSchemas[currentStep]
 
     const goToNextStep=()=>{
         if (!isLastStep)setCurrentStep((prev)=>prev+1)

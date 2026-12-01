@@ -5,7 +5,6 @@ import { Link } from "react-router";
 import Loader from "../Loader";
 import { Field, FieldGroup, FieldLabel, FieldSet } from "../ui/field";
 import { Input } from "../ui/input";
-import useAdminContext from "@/pages/admin/useAdminContext";
 import { Spinner } from "../ui/spinner";
 import { toast } from "../ui/toast";
 import {
@@ -26,7 +25,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "../ui/dialog";
 import type { FieldProps } from "@/types/commanTypes";
 import {
@@ -38,7 +36,7 @@ import {
 } from "../ui/select";
 import { Checkbox } from "../ui/checkbox";
 import { Textarea } from "../ui/textarea";
-import { AnimatePresence, motion } from "motion/react";
+import { useAdminContext } from "@/pages/admin/AdminContext";
 
 interface Props {
   filter: string;
@@ -178,7 +176,7 @@ const AdminPresenter = ({ filter, page }: Props) => {
   } = useAdminContext();
   
   const handelEdit = (key: string, value: any) => {
-    onEdit({ ...updatedData, [key]: value });
+    onEdit({ ...updatedData!, [key]: value });
   };
   if (isLoading) return <Loader />;
 
@@ -196,7 +194,7 @@ const AdminPresenter = ({ filter, page }: Props) => {
       <DataTable
         data={data}
         columns={columns}
-        //   filter={filter}
+          filter={filter}
       />
       <AlertDialog
         open={operation === "delete"}

@@ -18,11 +18,13 @@ import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
   data: TData[];
+  filter:string
 }
 
 export default function DataTable<TData extends RowData>({
   columns,
   data,
+  filter
 }: DataTableProps<TData>) {
       const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>(
     []
@@ -48,10 +50,10 @@ export default function DataTable<TData extends RowData>({
     <div className="">
             <div className="flex items-center py-4">
         <Input
-          placeholder="Filter emails..."
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
+          placeholder={`Filter ${filter}...`}
+          value={(table.getColumn(filter)?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("email")?.setFilterValue(event.target.value)
+            table.getColumn(filter)?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />
